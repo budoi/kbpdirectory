@@ -1,7 +1,14 @@
+using KBPDirectory.Helpers;
+using KBPDirectory.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Services.AddScoped<IDataRetrievalService, DataRetrievalService>();
+builder.Services.AddScoped<INetworkHelper, NetworkHelper>();
+
 
 var app = builder.Build();
 
@@ -22,5 +29,5 @@ app.UseAuthorization();
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
-
+app.MapControllers();
 app.Run();

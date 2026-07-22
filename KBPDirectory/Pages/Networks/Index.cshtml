@@ -7,3 +7,24 @@
 <h1>@ViewData["Title"]</h1>
 
 
+<script>
+    document.addEventListener("DOMContentLoaded", async () => {
+        var data = await GetNetworksFromApi();
+        console.log(data);
+        //populateTable(data);
+    });
+
+    async function GetNetworksFromApi() {
+        try {
+            let url = `${window.location.origin}/api/networks`;
+            const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            console.error('There was a problem with the fetch operation:', error);
+        }
+    }
+</script>
