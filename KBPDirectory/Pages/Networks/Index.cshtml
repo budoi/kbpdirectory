@@ -4,14 +4,41 @@
     ViewData["Title"] = "Networks";
 }
 
-<h1>@ViewData["Title"]</h1>
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css">
+
+<h1 class="h3 mb-0 text-gray-800">@ViewData["Title"]</h1>
+<div class="my-3">
+    <div class="table-responsive">
+        <table class="table table-hover table-striped table-rounded w-100" id="tblNetworks">
+        </table>
+    </div>
+</div>
+
+
+<!-- jQuery and DataTables JS -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.5/js/jquery.dataTables.min.js"></script>
+
+<!-- DataTables Buttons Extension -->
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+<!-- pdfmake for PDF generation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+
+<!-- DataTables Buttons with PDF support -->
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
 
 
 <script>
     document.addEventListener("DOMContentLoaded", async () => {
         var data = await GetNetworksFromApi();
-        console.log(data);
-        //populateTable(data);
+        populateTable(data);
     });
 
     async function GetNetworksFromApi() {
@@ -27,4 +54,46 @@
             console.error('There was a problem with the fetch operation:', error);
         }
     }
+
+    function populateTable(data) {
+        var table = document.getElementById('tblNetworks');
+        if (!DataTable.isDataTable(table)) {
+            table = new DataTable('#tblNetworks', {
+                dom: 'Bfrtip',
+                buttons: [
+                    'excelHtml5',
+                    'pdfHtml5',
+                    'print'
+                ],
+                paging: true,
+                pageLength: 50,
+                order: [[1, 'asc']],
+                columns: [
+                    {
+                        data: 'id',
+                        title: '',
+                        orderable: false,
+                        render: function(data, type, row) {
+                            if (type === 'display') {
+                                return `<a class="btn btn-primary btn-sm" href="Networks/Details?id=${data}">
+                                <i class="fas fa-folder-open"></i></a>`;
+                            }
+                            return data;
+                        }
+                    },
+                    { data: 'name', title: 'Name' },
+                    { data: 'memStatus', title: 'Status' },
+                    { data: 'class', title: 'Classification' },
+                    { data: 'address1', title: 'Address' },
+                ],
+                data: data
+            });
+        }
+        else {
+            table = $('#tblNetworks').DataTable().clear().rows.add(data).draw();
+        }
+        $('#tblNetworks thead').addClass('thead-dark');
+    }
+
+
 </script>

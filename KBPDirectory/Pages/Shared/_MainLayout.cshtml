@@ -1,5 +1,7 @@
 ﻿<!DOCTYPE html>
 
+
+
 <html>
 <head>
     <meta charset="utf-8" />
@@ -7,14 +9,14 @@
     <title>@ViewData["Title"] - KBP Directory</title>
     <script type="importmap"></script>
     
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="~/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
           rel="stylesheet">
-    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="~/css/sb-admin-2.min.css" rel="stylesheet">
     <link href="~/css/site.css" rel="stylesheet" />
 
 </head>
-<body>
+<body id="page-top">
     <!-- Page Wrapper -->
     <div id="wrapper">
 
@@ -22,7 +24,7 @@
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
             <!-- Sidebar - Brand -->
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index">
                 <div class="sidebar-brand-icon">
                     <img id="mainlogo" src="~/images/kbplogo.jpg" />
                 </div>
@@ -35,8 +37,8 @@
             <hr class="sidebar-divider my-0">
 
             <!-- Nav Item - Dashboard -->
-            <li class="nav-item active">
-                <a class="nav-link" href="index.html">
+            <li class="nav-item">
+                <a class="nav-link" href="~/index">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span>
                 </a>
@@ -56,6 +58,13 @@
                 <a class="nav-link" href="~/Stations">
                     <i class="fas fa-fw fa-broadcast-tower"></i>
                     <span>Stations</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="~/Announcers">
+                    <i class="fas fa-fw fa-user"></i>
+                    <span>Announcers</span>
                 </a>
             </li>
 
@@ -146,8 +155,8 @@
                                         </div>
                                     </div>
                                     <div>
-                                        <div class="small text-gray-500">December 12, 2019</div>
-                                        <span class="font-weight-bold">A new monthly report is ready to download!</span>
+                                        <div class="small text-gray-500">July 27, 2026</div>
+                                        <span class="font-weight-bold">61 announcer accreditations are about to expire!</span>
                                     </div>
                                 </a>
                                 <a class="dropdown-item d-flex align-items-center" href="#">
@@ -157,8 +166,8 @@
                                         </div>
                                     </div>
                                     <div>
-                                        <div class="small text-gray-500">December 7, 2019</div>
-                                        $290.29 has been deposited into your account!
+                                        <div class="small text-gray-500">December 7, 2025</div>
+                                        Upcoming TLMC!
                                     </div>
                                 </a>
                                 <a class="dropdown-item d-flex align-items-center" href="#">
@@ -168,15 +177,15 @@
                                         </div>
                                     </div>
                                     <div>
-                                        <div class="small text-gray-500">December 2, 2019</div>
-                                        Spending Alert: We've noticed unusually high spending for your account.
+                                        <div class="small text-gray-500">December 2, 2025</div>
+                                        Suspension Alert: Network X has been suspended by the assocation.
                                     </div>
                                 </a>
                                 <a class="dropdown-item text-center small text-gray-500" href="#">Show All Alerts</a>
                             </div>
                         </li>
 
-                        <!-- Nav Item - Messages -->
+@*                         <!-- Nav Item - Messages -->
                         <li class="nav-item dropdown no-arrow mx-1">
                             <a class="nav-link dropdown-toggle" href="#" id="messagesDropdown" role="button"
                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -249,14 +258,14 @@
                                 <a class="dropdown-item text-center small text-gray-500" href="#">Read More Messages</a>
                             </div>
                         </li>
-
+ *@
                         <div class="topbar-divider d-none d-sm-block"></div>
 
                         <!-- Nav Item - User Information -->
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Douglas McGee</span>
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Admin</span>
                                 <img class="img-profile rounded-circle"
                                      src="img/undraw_profile.svg">
                             </a>
@@ -336,14 +345,35 @@
     </div>
 
     <!-- Bootstrap core JavaScript-->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/vendor/jquery/jquery.min.js"></script>
+    <script src="~/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 
     <!-- Core plugin JavaScript-->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="~/vendor/jquery-easing/jquery.easing.min.js"></script>
 
     <!-- Custom scripts for all pages-->
-    <script src="js/sb-admin-2.min.js"></script>
+    <script src="~/js/sb-admin-2.min.js"></script>
 
+    <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const navContainer = document.getElementById('accordionSidebar');
+                if (!navContainer) return;
+
+                const navItems = navContainer.querySelectorAll('.nav-item');
+                const currentPath = window.location.pathname.replace(/\/$/, '').toLowerCase();
+
+                navItems.forEach(item => {
+                    const link = item.querySelector('.nav-link');
+                    if (!link) return;
+
+                    const linkPath = link.getAttribute('href').replace('~', '').replace(/\/$/, '').toLowerCase();
+
+                    item.classList.remove('active');
+                    if (linkPath === currentPath) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+    </script>
 </body>
 </html>
