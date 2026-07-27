@@ -8,6 +8,8 @@ builder.Services.AddRazorPages();
 
 builder.Services.AddScoped<IDataRetrievalService, DataRetrievalService>();
 builder.Services.AddScoped<INetworkHelper, NetworkHelper>();
+builder.Services.AddScoped<IStationHelper, StationHelper>();
+builder.Services.AddScoped<IAnnouncerHelper, AnnouncerHelper>();
 
 
 var app = builder.Build();

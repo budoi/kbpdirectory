@@ -3,7 +3,73 @@
 @{
 }
 
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css">
+
 <style>
+
+    /* Style the tab */
+    .tab {
+        overflow: hidden;
+        /* border: 1px solid #ccc; */
+        /* background-color: #f1f1f1; */
+    }
+
+        /* Style the buttons inside the tab */
+        .tab button {
+            background-color: inherit;
+            float: left;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 5px 16px;
+            transition: 0.3s;
+            font-size: 17px;
+        }
+
+            /* Change background color of buttons on hover */
+            .tab button:hover {
+                background-color: #ddd;
+                border-radius: 8px;
+            }
+
+            /* Create an active/current tablink class */
+            .tab button.active {
+                /* background-color: #ccc; */
+                color: blue;
+            }
+
+    /* Style the tab content */
+    .tabcontent {
+        display: none;
+        padding: 6px 12px;
+        -webkit-animation: fadeEffect 1s;
+        animation: fadeEffect 1s;
+    }
+
+    /* Fade in tabs */
+    @@-webkit-keyframes fadeEffect {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @@keyframes fadeEffect {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+
     .row {
         margin: 1em 0 1em 0;
     }
@@ -14,101 +80,208 @@
 
 </style>
 
-<h1 class="h3 mb-0 text-gray-800">Network Details</h1>
 
-<div class="d-flex justify-content-between align-items-center mb-5">
-    <div></div>
-    <button type="submit" id="btnSave" class="btn btn-primary"><i class="fas fa-save mr-2"></i>Save</button>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- Truncates text with '...' when it gets too long -->
+    <h1 class="h3 mb-0 text-gray-800 text-truncate mr-3">@Model.Network.Name</h1>
+    <button type="submit" id="btnSave" class="btn btn-primary flex-shrink-0">
+        <i class="fas fa-save mr-2"></i>Save
+    </button>
 </div>
 
-<div>
-    <div class="form-group row">
-        <label asp-for="@Model.Network.Name" class="col-md-2"></label>
-        <div class="col-md-10">
-            <input asp-for="@Model.Network.Name" class="form-control" />
+<input asp-for="@Model.Network.Id" type="hidden" id="networkId" />
+
+<div class="card">
+    <div class="card-header">
+        <div class="tab">
+            <button class="tablinks" onclick="openTab(event, 'tabDetails')">Details</button>
+            <button class="tablinks" onclick="openTab(event, 'tabStations')">Station List</button>
         </div>
     </div>
 
-    <div class="form-group row">
-        <label asp-for="@Model.Network.MemStatus" class="col-md-2"></label>
-        <div class=" col-md-4">
-            <input asp-for="@Model.Network.MemStatus" class="form-control" />
-        </div>
-    </div>
+    <div class="card-body">
 
-    <div class="form-group row">
-        <label asp-for="@Model.Network.Class" class="col-md-2"></label>
-        <div class="col-md-4">
-            <input asp-for="@Model.Network.Class" class="form-control" />
-        </div>
-    </div>
+        <div id="tabDetails" class="tabcontent">
+            <div>
+                <div class="form-group row">
+                    <label asp-for="@Model.Network.Name" class="col-md-2"></label>
+                    <div class="col-md-10">
+                        <input asp-for="@Model.Network.Name" class="form-control" />
+                    </div>
+                </div>
 
-    <div class="form-group row mt-5">
-        <label asp-for="@Model.Network.RepresentativeName1" class="col-md-2"></label>
-        <div class="col-md-4">
-            <input asp-for="@Model.Network.RepresentativeName1" class="form-control" />
-        </div>
-        <div class="col-md-4">
-            <input asp-for="@Model.Network.RepresentativePosition1" class="form-control" placeholder="Designation" />
-        </div>
-    </div>
-    <div class="form-group row">
-        <label asp-for="@Model.Network.RepresentativeName2" class="col-md-2"></label>
-        <div class="col-md-4">
-            <input asp-for="@Model.Network.RepresentativeName2" class="form-control" />
-        </div>
-        <div class="col-md-4">
-            <input asp-for="@Model.Network.RepresentativePosition2" class="form-control" placeholder="Designation" />
-        </div>
-    </div>
+                <div class="form-group row">
+                    <label asp-for="@Model.Network.MemStatus" class="col-md-2"></label>
+                    <div class=" col-md-4">
+                        <input asp-for="@Model.Network.MemStatus" class="form-control" />
+                    </div>
+                </div>
 
-    <div class="form-group row">
-        <label asp-for="@Model.Network.Chairman" class="col-md-2"></label>
-        <div class="col-md-4">
-            <input asp-for="@Model.Network.Chairman" class="form-control" />
-        </div>
-    </div>
-    <div class="form-group row">
-        <label asp-for="@Model.Network.President" class="col-md-2"></label>
-        <div class="col-md-4">
-            <input asp-for="@Model.Network.President" class="form-control" />
-        </div>
-    </div>
-    <div class="form-group row">
-        <label asp-for="@Model.Network.VicePresident" class="col-md-2"></label>
-        <div class="col-md-4">
-            <input asp-for="@Model.Network.VicePresident" class="form-control" />
-        </div>
-    </div>
+                <div class="form-group row">
+                    <label asp-for="@Model.Network.Class" class="col-md-2"></label>
+                    <div class="col-md-4">
+                        <input asp-for="@Model.Network.Class" class="form-control" />
+                    </div>
+                </div>
 
-    <div class="form-group row mt-5">
-        <label asp-for="@Model.Network.Address1" class="col-md-2"></label>
-        <div class="col-md-10">
-            <input asp-for="@Model.Network.Address1" class="form-control" />
+                <div class="form-group row mt-5">
+                    <label asp-for="@Model.Network.RepresentativeName1" class="col-md-2"></label>
+                    <div class="col-md-4">
+                        <input asp-for="@Model.Network.RepresentativeName1" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                        <input asp-for="@Model.Network.RepresentativePosition1" class="form-control" placeholder="Designation" />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label asp-for="@Model.Network.RepresentativeName2" class="col-md-2"></label>
+                    <div class="col-md-4">
+                        <input asp-for="@Model.Network.RepresentativeName2" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                        <input asp-for="@Model.Network.RepresentativePosition2" class="form-control" placeholder="Designation" />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label asp-for="@Model.Network.Chairman" class="col-md-2"></label>
+                    <div class="col-md-4">
+                        <input asp-for="@Model.Network.Chairman" class="form-control" />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label asp-for="@Model.Network.President" class="col-md-2"></label>
+                    <div class="col-md-4">
+                        <input asp-for="@Model.Network.President" class="form-control" />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label asp-for="@Model.Network.VicePresident" class="col-md-2"></label>
+                    <div class="col-md-4">
+                        <input asp-for="@Model.Network.VicePresident" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="form-group row mt-5">
+                    <label asp-for="@Model.Network.Address1" class="col-md-2"></label>
+                    <div class="col-md-10">
+                        <input asp-for="@Model.Network.Address1" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label asp-for="@Model.Network.Phone1" class="col-md-2"></label>
+                    <div class="col-md-4">
+                        <input asp-for="@Model.Network.Phone1" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                        <input asp-for="@Model.Network.Phone2" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label asp-for="@Model.Network.Email1" class="col-md-2"></label>
+                    <div class="col-md-4">
+                        <input asp-for="@Model.Network.Email1" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                        <input asp-for="@Model.Network.Email2" class="form-control" />
+                    </div>
+                </div>
+            </div>
+
         </div>
+
+        <div id="tabStations" class="tabcontent">
+            <div>
+                <table id="tblStations" class="table table-hover table-striped table-rounded w-100"></table>
+            </div>
+        </div>
+
     </div>
-
-    <div class="form-group row">
-        <label asp-for="@Model.Network.Phone1" class="col-md-2"></label>
-        <div class="col-md-4">
-            <input asp-for="@Model.Network.Phone1" class="form-control" />
-        </div>
-        <div class="col-md-4">
-            <input asp-for="@Model.Network.Phone2" class="form-control" />
-        </div>
-    </div>
-
-    <div class="form-group row">
-        <label asp-for="@Model.Network.Email1" class="col-md-2"></label>
-        <div class="col-md-4">
-            <input asp-for="@Model.Network.Email1" class="form-control" />
-        </div>
-        <div class="col-md-4">
-            <input asp-for="@Model.Network.Email2" class="form-control" />
-        </div>
-    </div>
-
-
 
 </div>
+
+
+<!-- jQuery and DataTables JS -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.5/js/jquery.dataTables.min.js"></script>
+
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", async function() {
+        document.querySelector('[onclick*="tabDetails"]').click();
+        var stations = await GetStationsFromApi();
+        populateStationsTable(stations);
+    });
+
+
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tabcontent");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+        tablinks = document.getElementsByClassName("tablinks");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+
+        switch (tabName) {
+            case "tabDetails":
+                break;
+            case "tabStations":
+                break;
+        }
+    }
+
+    async function GetStationsFromApi() {
+        const networkId = document.getElementById("networkId").value;
+        try {
+            let url = `${window.location.origin}/api/networks/${networkId}/stations`;
+            const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            console.error('There was a problem with the fetch operation:', error);
+        }
+
+    }
+
+    function populateStationsTable(data) {
+        var table = document.getElementById('tblStations');
+        if (!DataTable.isDataTable(table)) {
+            table = new DataTable('#tblStations', {
+                dom: 'rti',
+                buttons: [
+                    'excelHtml5',
+                    'pdfHtml5',
+                    'print'
+                ],
+                paging: false,
+                order: [[1, 'asc']],
+                columns: [
+                    { data: 'callSign', title: 'Callsign' },
+                    { data: 'type', title: 'Type' },
+                    { data: 'freq', title: 'Frequency' },
+                    { data: 'power', title: 'Power' },
+                    { data: 'city', title: 'City/Municipality' },
+                    { data: 'province', title: 'Province' },
+                ],
+                data: data
+            });
+        }
+        else {
+            table = $('#tblStations').DataTable().clear().rows.add(data).draw();
+        }
+        $('#tblStations thead').addClass('thead-dark');
+    }
+
+</script>
 

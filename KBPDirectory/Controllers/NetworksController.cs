@@ -10,10 +10,12 @@ namespace KBPDirectory.Controllers
     public class NetworksController : ControllerBase
     {
         private readonly INetworkHelper _networkHelper;
+        private readonly IStationHelper _stationsHelper;
 
-        public NetworksController(INetworkHelper networkHelper)
+        public NetworksController(INetworkHelper networkHelper, IStationHelper stationsHelper)
         {
             _networkHelper = networkHelper;
+            _stationsHelper = stationsHelper;
         }
 
         [HttpGet]
@@ -36,6 +38,20 @@ namespace KBPDirectory.Controllers
             try
             {
                 var response = await _networkHelper.GetByIdAsync(id);
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet("{id}/stations")]
+        public async Task<IActionResult> GetStations(int id)
+        {
+            try
+            {
+                var response = await _stationsHelper.GetByNetworkAsync(id);
                 return Ok(response);
             }
             catch (Exception ex)

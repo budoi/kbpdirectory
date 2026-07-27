@@ -54,6 +54,19 @@ UPDATE network SET
     president = rtrim(president),
     VicePresident = rtrim(vicepresident),
     chairman = rtrim(chairman)
+
+UPDATE station SET
+    address = RTRIM(address),
+    area = RTRIM(area),
+    callsign = RTRIM(callsign),
+    city = RTRIM(city),
+    freq = RTRIM(freq),
+    manager = RTRIM(manager),
+    phone = RTRIM(phone),
+    power = RTRIM(power),
+    province = RTRIM(province),
+    region = RTRIM(region)
+
     
 DBCC CHECKIDENT ('network', RESEED, 245);
 
